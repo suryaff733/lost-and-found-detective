@@ -8,7 +8,8 @@ from datetime import datetime, timezone
 from typing import Any, Dict, Generator, List, Optional
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.environ.get("DATA_DIR") or os.path.join(BASE_DIR, "data")
+_DEFAULT_DATA_DIR = "/tmp/data" if os.environ.get("VERCEL") else os.path.join(BASE_DIR, "data")
+DATA_DIR = os.environ.get("DATA_DIR") or _DEFAULT_DATA_DIR
 UPLOAD_DIR = os.environ.get("UPLOAD_DIR") or os.path.join(DATA_DIR, "uploads")
 DB_PATH = os.environ.get("DB_PATH") or os.path.join(DATA_DIR, "lost_and_found.db")
 
