@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Lost &amp; Found Detective — AI Campus Recovery Platform</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🔍</div>
+        <div>
+          <h1>The Lost &amp; Found Detective</h1>
+          <p class="subtitle">Multi-Agent Image Intelligence &amp; Campus Recovery</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Primary Navigation">
+        <button class="tab-btn active" data-tab="hub" role="tab" aria-selected="true">Detective Hub</button>
+        <button class="tab-btn" data-tab="report" role="tab" aria-selected="false">+ Report Item</button>
+        <button class="tab-btn" data-tab="matches" role="tab" aria-selected="false">
+          Matches <span id="badge-matches" class="pill">0</span>
+        </button>
+        <button class="tab-btn" data-tab="inventory" role="tab" aria-selected="false">Inventory</button>
+        <button class="tab-btn" data-tab="alerts" role="tab" aria-selected="false">
+          Alerts <span id="badge-alerts" class="pill accent">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span id="engine-pill" class="engine-badge" title="Active Vision Engine">Local Vision + NLP</span>
+        <button id="btn-reset-demo" class="btn btn-ghost btn-sm" title="Reset seeded demo data">Reset Demo</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: DETECTIVE HUB -->
+      <section id="tab-hub" class="tab-panel active">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Active Lost Reports</span>
+            <strong id="kpi-lost" class="kpi-value">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Active Found Items</span>
+            <strong id="kpi-found" class="kpi-value">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Autonomous Matches</span>
+            <strong id="kpi-matches" class="kpi-value highlight">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Verified &amp; Recovered</span>
+            <strong id="kpi-recovered" class="kpi-value success">0</strong>
+          </article>
+        </div>
+
+        <section class="card pipeline-card">
+          <div class="card-header">
+            <h2>Coordinated Multi-Agent Pipeline</h2>
+            <span class="muted">Autonomous intake → matching → verification → recovery</span>
+          </div>
+          <div class="agent-pipeline">
+            <div class="agent-node">
+              <div class="agent-dot">1</div>
+              <div>
+                <strong>VisionIntakeAgent</strong>
+                <small>dHash, Color Palette, EXIF</small>
+              </div>
+            </div>
+            <div class="agent-arrow" aria-hidden="true">→</div>
+            <div class="agent-node">
+              <div class="agent-dot">2</div>
+              <div>
+                <strong>DetectiveMatcherAgent</strong>
+                <small>Visual + Text + Space + Time</small>
+              </div>
+            </div>
+            <div class="agent-arrow" aria-hidden="true">→</div>
+            <div class="agent-node">
+              <div class="agent-dot">3</div>
+              <div>
+                <strong>NotificationAgent</strong>
+                <small>Owner &amp; Finder Alerts</small>
+              </div>
+            </div>
+            <div class="agent-arrow" aria-hidden="true">→</div>
+            <div class="agent-node">
+              <div class="agent-dot">4</div>
+              <div>
+                <strong>VerificationAgent</strong>
+                <small>Secret Clue Q&amp;A Gate</small>
+              </div>
+            </div>
+            <div class="agent-arrow" aria-hidden="true">→</div>
+            <div class="agent-node">
+              <div class="agent-dot">5</div>
+              <div>
+                <strong>RecoveryCoordinator</strong>
+                <small>Pickup Pass &amp; Desk Handoff</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="hub-split">
+          <section class="card">
+            <div class="card-header">
+              <h2>Top Match Candidates</h2>
+              <button class="btn btn-sm btn-secondary" data-jump="matches">View All</button>
+            </div>
+            <div id="hub-matches-preview" class="stack-list"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2>Live Agent Trace</h2>
+              <span class="muted">Recent autonomous decisions</span>
+            </div>
+            <div id="agent-log-feed" class="log-feed"></div>
+          </section>
+        </div>
+
+        <section class="card" style="margin-top:18px">
+          <div class="card-header">
+            <h2>Campus Hotspots</h2>
+            <span class="muted">Zones where items are most frequently lost or found</span>
+          </div>
+          <div id="campus-hotspots" class="hotspots-grid"></div>
+        </section>
+      </section>
+
+      <!-- TAB 2: REPORT ITEM -->
+      <section id="tab-report" class="tab-panel">
+        <div class="report-layout">
+          <form id="report-form" class="card form-card">
+            <div class="card-header">
+              <h2>Submit Lost or Found Report</h2>
+              <span class="muted">Agents will immediately analyze &amp; cross-match</span>
+            </div>
+
+            <div class="type-toggle" role="radiogroup" aria-label="Report Type">
+              <label class="toggle-option">
+                <input type="radio" name="report_type" value="lost" checked />
+                <span>I Lost Something</span>
+              </label>
+              <label class="toggle-option">
+                <input type="radio" name="report_type" value="found" />
+                <span>I Found Something</span>
+              </label>
+            </div>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Item Title *</span>
+                <input type="text" name="title" required placeholder="e.g., Navy Hydro Flask 32oz" />
+              </label>
+
+              <label class="field">
+                <span>Category *</span>
+                <select name="category" required>
+                  <option value="Electronics">Electronics</option>
+                  <option value="ID & Cards">ID &amp; Cards</option>
+                  <option value="Wallets & Bags">Wallets &amp; Bags</option>
+                  <option value="Bottles & Gear">Bottles &amp; Gear</option>
+                  <option value="Books & Stationery">Books &amp; Stationery</option>
+                  <option value="Keys & Accessories">Keys &amp; Accessories</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Brand / Model</span>
+                <input type="text" name="brand" placeholder="e.g., Apple, Hydro Flask, Fossil" />
+              </label>
+
+              <label class="field">
+                <span>Primary Color(s)</span>
+                <input type="text" name="color" placeholder="Auto-detected from photo if left blank" />
+              </label>
+
+              <label class="field">
+                <span>Campus / Venue Zone *</span>
+                <select name="location_zone" id="select-zone" required></select>
+              </label>
+
+              <label class="field">
+                <span>Specific Spot (Room, Floor, Table)</span>
+                <input type="text" name="location_detail" placeholder="e.g., 2nd Floor Quiet Study Desk 14" />
+              </label>
+
+              <label class="field">
+                <span>Date &amp; Time Lost/Found *</span>
+                <input type="datetime-local" name="event_time" id="input-event-time" required />
+              </label>
+
+              <label class="field">
+                <span>Distinguishing Marks</span>
+                <input type="text" name="distinguishing_marks" placeholder="Stickers, scratches, lanyard, case" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Description *</span>
+              <textarea name="description" rows="3" required placeholder="Describe the item, condition, and context..."></textarea>
+            </label>
+
+            <label class="field" id="private-clues-wrap" hidden>
+              <span>Private Verification Clues (Hidden from Public — Used by VerificationAgent)</span>
+              <textarea name="private_clues" rows="2" placeholder="e.g., Name on ID inside wallet, engraved initials, lock-screen wallpaper"></textarea>
+            </label>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Your Name *</span>
+                <input type="text" name="reporter_name" required placeholder="e.g., Alex Rivera" />
+              </label>
+              <label class="field">
+                <span>Contact Email *</span>
+                <input type="email" name="reporter_contact" required placeholder="e.g., alex@campus.edu" />
+              </label>
+            </div>
+
+            <div class="upload-box">
+              <label for="input-image" class="upload-label">
+                <span>Attach Item Photo (Optional — enables Visual dHash &amp; Color Intelligence)</span>
+                <input type="file" id="input-image" accept="image/*" />
+              </label>
+              <div id="image-preview-wrap" class="preview-wrap" hidden>
+                <img id="image-preview" alt="Uploaded item preview" />
+                <button type="button" id="btn-clear-image" class="btn btn-sm btn-ghost">Remove</button>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-submit-report" class="btn btn-primary">
+                Submit &amp; Run Detective Agents
+              </button>
+            </div>
+          </form>
+
+          <aside class="card">
+            <div class="card-header">
+              <h2>Last Workflow Execution</h2>
+              <span class="muted">Real-time agent handoffs</span>
+            </div>
+            <div id="workflow-result" class="workflow-result">
+              <p class="muted">Submit a Lost or Found report to watch VisionIntakeAgent, DetectiveMatcherAgent, and NotificationAgent collaborate in real time.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 3: MATCHES & VERIFICATION -->
+      <section id="tab-matches" class="tab-panel">
+        <div class="card-header standalone">
+          <div>
+            <h2>Autonomous Match Candidates</h2>
+            <p class="muted">Cross-referenced by visual, semantic, spatial, and temporal signals</p>
+          </div>
+        </div>
+        <div id="matches-list" class="matches-grid"></div>
+      </section>
+
+      <!-- TAB 4: INVENTORY -->
+      <section id="tab-inventory" class="tab-panel">
+        <div class="card toolbar">
+          <div class="filter-group">
+            <button class="btn btn-sm btn-secondary filter-type active" data-type="">All</button>
+            <button class="btn btn-sm btn-secondary filter-type" data-type="lost">Lost</button>
+            <button class="btn btn-sm btn-secondary filter-type" data-type="found">Found</button>
+          </div>
+          <input type="search" id="inventory-search" class="search-input" placeholder="Search title, brand, zone, description..." />
+        </div>
+        <div id="inventory-grid" class="inventory-grid"></div>
+      </section>
+
+      <!-- TAB 5: ALERTS -->
+      <section id="tab-alerts" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>NotificationAgent Dispatch Log</h2>
+            <button id="btn-mark-read" class="btn btn-sm btn-secondary">Mark All Read</button>
+          </div>
+          <div id="alerts-list" class="stack-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- OWNERSHIP VERIFICATION MODAL -->
+  <dialog id="verify-dialog" class="modal-dialog">
+    <div class="modal-header">
+      <h3>Ownership Verification Challenge</h3>
+      <button type="button" id="btn-close-verify" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
+    </div>
+    <form id="verify-form" class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <p class="muted">Answer the VerificationAgent's questions to prove ownership.</p>
+        <span id="verify-attempts" class="badge OPEN">Attempt 0 / 3</span>
+      </div>
+      <div id="verify-questions"></div>
+      <div id="verify-feedback" class="verify-feedback" hidden></div>
+      <div class="modal-footer">
+        <button type="button" id="btn-cancel-verify" class="btn btn-ghost">Close</button>
+        <button type="submit" id="btn-submit-verify" class="btn btn-primary">Submit Verification</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
