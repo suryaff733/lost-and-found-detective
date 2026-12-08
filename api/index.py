@@ -19,7 +19,7 @@ def _ensure_initialized() -> None:
     if _INITIALIZED and os.path.exists(DB_PATH):
         return
     init_db(DB_PATH)
-    if os.environ.get("SEED_DEMO_DATA", "true").lower() in ("1", "true", "yes"):
+    if os.environ.get("SEED_DEMO_DATA", "false").lower() in ("1", "true", "yes"):
         seed_database(DB_PATH, reset=False)
     _INITIALIZED = True
 

@@ -406,7 +406,7 @@ class DetectiveHandler(BaseHTTPRequestHandler):
 def run_server(host: str = "0.0.0.0", port: int = 8765) -> None:
     """Initialize DB, seed demo data if empty, and start the HTTP server."""
     init_db(DB_PATH)
-    if os.environ.get("SEED_DEMO_DATA", "true").lower() in ("1", "true", "yes"):
+    if os.environ.get("SEED_DEMO_DATA", "false").lower() in ("1", "true", "yes"):
         seed_database(DB_PATH, reset=False)
     server = ReuseThreadingHTTPServer((host, port), DetectiveHandler)
 

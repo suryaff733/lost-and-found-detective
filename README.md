@@ -39,7 +39,7 @@ See `.env.example` for all supported configuration variables:
 
 - `HOST` (default `0.0.0.0`) and `PORT` (default `8765`)
 - `DATA_DIR` (default `./data`), or override `DB_PATH` and `UPLOAD_DIR` individually
-- `SEED_DEMO_DATA` (default `true`; set `false` for a clean production database)
+- `SEED_DEMO_DATA` (default `false`; set `true` to seed sample demo data on an empty DB)
 - `MAX_BODY_BYTES` (default `10485760`, 10 MB)
 - `GEMINI_API_KEY` (optional, enables Gemini 2.5 Flash multimodal vision)
 
@@ -50,7 +50,6 @@ docker build -t lost-and-found-detective .
 docker run -d \
   -p 8765:8765 \
   -v lost_found_data:/app/data \
-  -e SEED_DEMO_DATA=false \
   lost-and-found-detective
 ```
 

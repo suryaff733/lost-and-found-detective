@@ -5,7 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     HOST=0.0.0.0 \
     PORT=8765 \
     DATA_DIR=/app/data \
-    SEED_DEMO_DATA=true
+    SEED_DEMO_DATA=false
 
 WORKDIR /app
 
